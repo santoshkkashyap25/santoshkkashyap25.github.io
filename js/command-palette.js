@@ -88,7 +88,7 @@ class CommandPalette {
       { type: "Section", title: "Research & Education", desc: "IEEE co-authored publication and M.Tech / B.Tech degrees", action: () => window.app.scrollToSection("research") },
       { type: "Section", title: "Skills & Tech Matrix", desc: "GenAI, Search, Deep Learning, MLOps stack", action: () => window.app.scrollToSection("skills") },
       { type: "Section", title: "Technical Blog & Substack", desc: "Engineering deep-dives & architecture breakdowns", action: () => window.app.scrollToSection("blog") },
-      { type: "Section", title: "Interactive Terminal", desc: "CLI shell emulator in hero", action: () => window.app.scrollToSection("terminal-sec") },
+      { type: "Section", title: "Portfolio RAG Inspector", desc: "Client-side BM25 retrieval & relevance gate", action: () => window.app.scrollToSection("rag-sec") },
       { type: "Section", title: "Contact Information", desc: "Email, Substack, and professional channels", action: () => window.app.scrollToSection("contact") },
 
       // Theme Actions

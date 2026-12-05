@@ -25,7 +25,7 @@ class PortfolioApp {
     this.renderBlog();
     this.initNavigation();
     this.initArticleModal();
-    this.initTerminal();
+    this.initPortfolioRag();
     this.initToast();
     this.initAnalytics();
   }
@@ -610,8 +610,10 @@ class PortfolioApp {
     });
   }
 
-  initTerminal() {
-    window.terminal = new TerminalController("term-container", "term-input", "term-output");
+  initPortfolioRag() {
+    if (typeof PortfolioRAGUI !== "undefined") {
+      window.portfolioRag = new PortfolioRAGUI();
+    }
   }
 
   initToast() {

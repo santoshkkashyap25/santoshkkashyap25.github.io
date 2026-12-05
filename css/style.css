@@ -363,20 +363,6 @@ button {
   color: var(--accent-primary);
 }
 
-.brand-logo .cursor-pulse {
-  display: inline-block;
-  width: 8px;
-  height: 16px;
-  background-color: var(--accent-primary);
-  animation: pulse-cursor 1s infinite;
-  vertical-align: middle;
-}
-
-@keyframes pulse-cursor {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
 .main-navigation {
   display: flex;
   align-items: center;

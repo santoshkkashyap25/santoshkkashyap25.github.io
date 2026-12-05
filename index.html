@@ -131,7 +131,7 @@
   <header class="site-header">
     <div class="nav-container">
       <a href="#home" class="brand-logo font-mono">
-        <span class="prompt-char">&gt;</span> SK_<span class="cursor-pulse"></span>
+        <span class="prompt-char">&gt;</span> SKK
       </a>
 
       <!-- Desktop & Mobile Navigation Links -->
@@ -234,54 +234,42 @@
 
         </div>
 
-        <!-- Hero Right: Interactive Terminal Emulator -->
-        <div class="hero-terminal-wrap" id="terminal-sec">
-          <div class="terminal-window">
-            <div class="terminal-titlebar">
-              <div class="window-dots">
-                <span class="dot dot-red"></span>
-                <span class="dot dot-yellow"></span>
-                <span class="dot dot-green"></span>
+        <!-- Hero Right: Client-Side BM25 Portfolio RAG Inspector -->
+        <div class="hero-rag-wrap" id="rag-sec">
+          <div class="rag-window">
+            <div class="rag-headerbar">
+              <div class="rag-brand font-mono">
+                <span>Portfolio RAG</span>
               </div>
-              <div class="terminal-title font-mono">
-                santosh@ai-node:~$ <span class="git-badge">git:(main)</span>
-              </div>
-              <div class="terminal-actions-bar">
-                <button class="term-action-btn font-mono" onclick="window.terminal.execute('clear')" title="Clear Terminal">clear</button>
-              </div>
+              <button type="button" class="rag-clear-btn font-mono" id="rag-clear-btn" title="Reset query">clear</button>
             </div>
 
-            <!-- Scrollable Terminal Buffer -->
-            <div class="terminal-body" id="term-container">
-              <div class="terminal-banner font-mono">
-                <div>AI & Machine Learning Engineering Terminal</div>
-                <div>Connected to local node <code>santoshkkashyap25.github.io</code></div>
-                <div class="mt-1">Type <span class="term-highlight">help</span> or click prompt chips below to explore.</div>
-              </div>
-              <div id="term-output"></div>
+            <form class="rag-query-bar font-mono" id="rag-form">
+              <span class="rag-query-glyph">&gt;</span>
+              <input type="text" id="rag-input" class="rag-input" autocomplete="off" spellcheck="false" placeholder="Ask about RAG, PEFT, mtech, FactGuard — or try 'joke', 'sudo', 'matrix'..." aria-label="Query Santosh's portfolio via BM25 RAG">
+              <button type="submit" class="rag-submit-btn font-mono">Retrieve</button>
+            </form>
 
-              <!-- Active Prompt Input -->
-              <div class="terminal-input-row font-mono">
-                <span class="term-prompt">santosh@ai-node:~$</span>
-                <input type="text" id="term-input" class="terminal-input" autocomplete="off" spellcheck="false" placeholder="type 'help' or command..." aria-label="Terminal input prompt" autofocus>
-              </div>
+            <div class="rag-trace-bar font-mono" id="rag-trace">
+              <!-- Dynamic BM25 gate & latency status -->
             </div>
 
-            <!-- Quick Suggestion Action Chips -->
-            <div class="terminal-quick-chips font-mono">
-              <span class="chip-label">Run:</span>
-              <button class="term-chip" onclick="window.terminal.runCmd('help')">help</button>
-              <button class="term-chip" onclick="window.terminal.runCmd('about')">about</button>
-              <button class="term-chip" onclick="window.terminal.runCmd('resume')">resume</button>
-              <button class="term-chip" onclick="window.terminal.runCmd('experience')">experience</button>
-              <button class="term-chip" onclick="window.terminal.runCmd('projects')">projects</button>
-              <button class="term-chip" onclick="window.terminal.runCmd('research')">research</button>
-              <button class="term-chip" onclick="window.terminal.runCmd('skills')">skills</button>
-              <button class="term-chip" onclick="window.terminal.runCmd('blog')">blog</button>
-              <button class="term-chip" onclick="window.terminal.runCmd('stats')">stats</button>
-              <button class="term-chip" onclick="window.terminal.runCmd('contact')">contact</button>
-              <button class="term-chip" onclick="window.terminal.runCmd('theme matrix')">theme matrix</button>
-              <button class="term-chip" onclick="window.terminal.runCmd('clear')">clear</button>
+            <div class="rag-results-body" id="rag-results">
+              <!-- Dynamic grounded synthesis + retrieved chunks -->
+            </div>
+
+            <div class="rag-quick-chips font-mono">
+              <span class="chip-label">Query:</span>
+              <button type="button" class="rag-chip" data-query="RAG &amp; caching">RAG &amp; caching</button>
+              <button type="button" class="rag-chip" data-query="LLM evals &amp; safety">Evals &amp; safety</button>
+              <button type="button" class="rag-chip" data-query="PEFT fine-tuning">PEFT</button>
+              <button type="button" class="rag-chip" data-query="mtech">mtech</button>
+              <button type="button" class="rag-chip" data-query="FactGuard AI">FactGuard AI</button>
+              <button type="button" class="rag-chip" data-query="SentiPulse ONNX">SentiPulse</button>
+              <button type="button" class="rag-chip" data-query="LangGraph &amp; GNNs">LangGraph &amp; GNNs</button>
+              <button type="button" class="rag-chip" data-query="IEEE SafeCode research">IEEE paper</button>
+              <button type="button" class="rag-chip rag-chip-surprise" id="rag-surprise-btn">Surprise me</button>
+              <button type="button" class="rag-chip" data-query="best pasta recipe">Test gate</button>
             </div>
           </div>
         </div>
@@ -553,7 +541,6 @@
         <span class="footer-prompt">&gt;</span>
         <span>Santosh Kumar Kashyap &copy; 2026</span>
         <div class="footer-visitor-pill" id="footer-visitor-counter" title="Global privacy-friendly unique visitors across Portfolio & GitHub Pages">
-          <span class="pill-dot"></span>
           <span id="footer-visitor-count">-- unique visitors</span>
           <span class="pill-sep">•</span>
           <span id="footer-view-count">-- views</span>
@@ -631,8 +618,8 @@
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
   <script src="js/config.js?v=2.1"></script>
   <script src="js/markdown-renderer.js?v=1.5"></script>
-  <script src="js/terminal.js?v=1.7"></script>
-  <script src="js/command-palette.js?v=1.5"></script>
-  <script src="js/app.js?v=1.6"></script>
+  <script src="js/portfolio-rag.js?v=2.2"></script>
+  <script src="js/command-palette.js?v=1.7"></script>
+  <script src="js/app.js?v=1.7"></script>
 </body>
 </html>
