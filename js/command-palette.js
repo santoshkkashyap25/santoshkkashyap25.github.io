@@ -83,7 +83,7 @@ class CommandPalette {
   getItems() {
     const items = [
       // Sections
-      { type: "Section", title: "Experience", desc: "AI/ML Engineer & SDE experience", action: () => window.app.scrollToSection("experience") },
+      { type: "Section", title: "Experience", desc: "Professional experience & engineering highlights", action: () => window.app.scrollToSection("experience") },
       { type: "Section", title: "Personal Projects", desc: "Open-source repositories and case studies", action: () => window.app.scrollToSection("projects") },
       { type: "Section", title: "Research & Education", desc: "IEEE co-authored publication and M.Tech / B.Tech degrees", action: () => window.app.scrollToSection("research") },
       { type: "Section", title: "Skills & Tech Matrix", desc: "GenAI, Search, Deep Learning, MLOps stack", action: () => window.app.scrollToSection("skills") },

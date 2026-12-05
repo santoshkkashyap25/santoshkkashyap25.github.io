@@ -121,46 +121,50 @@ class PortfolioApp {
 
     const bioEls = document.querySelectorAll(".bind-bio");
     bioEls.forEach(el => el.textContent = SITE_CONFIG.profile.bio);
-
-    const statusEl = document.getElementById("availability-status");
-    if (statusEl) {
-      statusEl.textContent = SITE_CONFIG.profile.statusText;
-    }
   }
 
   renderExperience() {
     const container = document.getElementById("experience-container");
     if (!container || !SITE_CONFIG.experience) return;
 
-    container.innerHTML = SITE_CONFIG.experience.map((exp, idx) => `
-      <div class="exp-card ${idx === 0 ? "exp-current" : ""}">
-        <div class="exp-card-header">
-          <div>
-            <div class="exp-role-row font-mono">
-              <h3 class="exp-role">${exp.role}</h3>
-              <span class="exp-company">@ ${exp.company}</span>
-              <span class="exp-badge">${exp.type}</span>
-            </div>
-            <div class="exp-meta-row font-mono">
-              <span class="exp-period">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: -1px; margin-right: 4px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>${exp.period}
-              </span>
-              <span class="exp-location">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: -1px; margin-right: 4px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>${exp.location}
-              </span>
+    container.innerHTML = SITE_CONFIG.experience.map((exp, idx) => {
+      const hasMeta = exp.period || exp.location;
+      return `
+        <div class="exp-card ${idx === 0 ? "exp-current" : ""}">
+          <div class="exp-card-header">
+            <div>
+              <div class="exp-role-row font-mono">
+                <h3 class="exp-role">${exp.role}</h3>
+                ${exp.company ? `<span class="exp-company">@ ${exp.company}</span>` : ""}
+                ${exp.type ? `<span class="exp-badge">${exp.type}</span>` : ""}
+              </div>
+              ${hasMeta ? `
+                <div class="exp-meta-row font-mono">
+                  ${exp.period ? `
+                    <span class="exp-period">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: -1px; margin-right: 4px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>${exp.period}
+                    </span>
+                  ` : ""}
+                  ${exp.location ? `
+                    <span class="exp-location">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: -1px; margin-right: 4px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>${exp.location}
+                    </span>
+                  ` : ""}
+                </div>
+              ` : ""}
             </div>
           </div>
-        </div>
 
-        <ul class="exp-highlights">
-          ${exp.highlights.map(h => `<li><span class="bullet">›</span> <span>${h}</span></li>`).join("")}
-        </ul>
+          <ul class="exp-highlights">
+            ${exp.highlights.map(h => `<li><span class="bullet">›</span> <span>${h}</span></li>`).join("")}
+          </ul>
 
-        <div class="exp-stack">
-          ${exp.stack.map(s => `<span class="tech-chip font-mono">${s}</span>`).join("")}
+          <div class="exp-stack">
+            ${exp.stack.map(s => `<span class="tech-chip font-mono">${s}</span>`).join("")}
+          </div>
         </div>
-      </div>
-    `).join("");
+      `;
+    }).join("");
   }
 
   renderResearchAndHonors() {
@@ -229,20 +233,10 @@ class PortfolioApp {
     if (!container) return;
 
     container.innerHTML = SITE_CONFIG.skills.map(cat => `
-      <div class="skill-category-card">
-        <div class="skill-category-header">
-          <div class="skill-icon-wrap">
-            <span class="skill-folder-glyph">›</span>
-          </div>
-          <h3 class="skill-category-title font-mono">${cat.category}</h3>
-        </div>
+      <div class="skill-row">
+        <h3 class="skill-cat-label font-mono">${cat.category}</h3>
         <div class="skill-pills-wrap">
-          ${cat.skills.map(s => `
-            <div class="skill-pill">
-              <span class="skill-name">${s.name}</span>
-              <span class="skill-tag font-mono">${s.tag}</span>
-            </div>
-          `).join("")}
+          ${cat.skills.map(s => `<span class="skill-pill">${typeof s === "string" ? s : s.name}</span>`).join("")}
         </div>
       </div>
     `).join("");

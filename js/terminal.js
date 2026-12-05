@@ -87,22 +87,16 @@ class TerminalController {
 <div class="term-box">
   <div class="term-highlight font-bold">${SITE_CONFIG.profile.name} (${SITE_CONFIG.profile.handle})</div>
   <p class="term-text mt-1">${SITE_CONFIG.profile.bio}</p>
-  <div class="term-muted mt-1">Location: ${SITE_CONFIG.profile.location} | Status: ${SITE_CONFIG.profile.statusText}</div>
+  <div class="term-muted mt-1">Location: ${SITE_CONFIG.profile.location}</div>
 </div>
         `);
         break;
 
       case "skills":
-        let skillsHtml = '<div class="term-skills-grid">';
+        let skillsHtml = '<div class="term-box">';
         SITE_CONFIG.skills.forEach(cat => {
-          skillsHtml += `
-            <div class="term-skill-col">
-              <div class="term-cat-title">› ${cat.category}</div>
-              <ul class="term-list">
-                ${cat.skills.map(s => `<li><span class="term-accent">${s.name}</span> <span class="term-badge">${s.level}</span></li>`).join("")}
-              </ul>
-            </div>
-          `;
+          const names = cat.skills.map(s => typeof s === "string" ? s : s.name).join(" • ");
+          skillsHtml += `<div class="mt-1"><span class="term-accent font-bold">${cat.category}:</span> <span class="term-text">${names}</span></div>`;
         });
         skillsHtml += '</div>';
         this.appendLine(skillsHtml);
@@ -180,12 +174,17 @@ class TerminalController {
       case "experience":
         let expHtml = '<div class="term-exp-list">';
         SITE_CONFIG.experience.forEach(exp => {
+          const headerMeta = [
+            exp.company ? `@ <span class="term-highlight">${exp.company}</span>` : "",
+            exp.period ? `<span class="term-badge">${exp.period}</span>` : ""
+          ].filter(Boolean).join(" ");
           expHtml += `
             <div class="term-proj-item">
-              <span class="term-accent font-bold">${exp.role}</span> @ <span class="term-highlight">${exp.company}</span>
-              <span class="term-badge">${exp.period}</span>
-              <div class="term-text text-sm">${exp.highlights[0]}</div>
-              <div class="term-tech-tags">${exp.stack.slice(0, 5).join(" • ")}</div>
+              <span class="term-accent font-bold">${exp.role}</span>${headerMeta ? ` ${headerMeta}` : ""}
+              <ul class="term-list mt-1">
+                ${exp.highlights.map(h => `<li><span class="term-num">›</span> <span class="term-text text-sm">${h}</span></li>`).join("")}
+              </ul>
+              <div class="term-tech-tags">${exp.stack.join(" • ")}</div>
             </div>
           `;
         });
@@ -217,34 +216,34 @@ class TerminalController {
         this.appendLine(eduHtml);
         break;
 
-      case "stats":
+      case "stats": {
+        const renderStats = (visitors = null, views = null) => {
+          const visitorLines = (visitors !== null && views !== null)
+            ? `
+  <div>Unique Visitors: <span class="term-accent">${visitors}</span></div>
+  <div>Total Page Views: <span class="term-accent">${views}</span></div>`
+            : "";
+          this.appendLine(`
+<div class="term-box">
+  <div class="term-highlight">${visitors !== null ? "Site & Engineering Stats:" : "Portfolio Summary:"}</div>${visitorLines}
+  <div>Open-Source Projects: <span class="term-accent">${SITE_CONFIG.projects.length} repositories</span></div>
+  <div>Technical Articles: <span class="term-accent">${SITE_CONFIG.blogPosts.length} deep-dives</span></div>
+  <div>Primary Stack: <span class="term-accent">PyTorch, LangChain, LangGraph, FastAPI, ONNX Runtime</span></div>
+</div>
+          `);
+          this.container.scrollTop = this.container.scrollHeight;
+        };
+
         fetch("https://santosh25.vercel.app/api/views")
           .then(res => res.json())
           .then(data => {
             const visitors = (data && data.totalVisitors) ? `${data.totalVisitors.toLocaleString()} unique readers` : "Active";
             const views = (data && data.totalViews) ? `${data.totalViews.toLocaleString()} views` : "Real-time";
-            this.appendLine(`
-<div class="term-box">
-  <div class="term-highlight">System Performance & Visitor Metrics:</div>
-  <div>Uptime: <span class="term-accent">99.98% Available</span></div>
-  <div>Unique Visitors: <span class="term-accent">${visitors}</span></div>
-  <div>Total Page Views: <span class="term-accent">${views}</span></div>
-  <div>Production Deployments: <span class="term-accent">Active on Cloud</span></div>
-  <div>Primary Stack: <span class="term-accent">PyTorch, LangGraph, FastAPI, ONNX Runtime</span></div>
-</div>
-            `);
+            renderStats(visitors, views);
           })
-          .catch(() => {
-            this.appendLine(`
-<div class="term-box">
-  <div class="term-highlight">System Performance & Benchmarks:</div>
-  <div>Uptime: <span class="term-accent">99.98% Available</span></div>
-  <div>Production Deployments: <span class="term-accent">Active on Cloud</span></div>
-  <div>Primary Stack: <span class="term-accent">PyTorch, LangGraph, FastAPI, ONNX Runtime</span></div>
-</div>
-            `);
-          });
+          .catch(() => renderStats());
         break;
+      }
 
       case "portfolio":
         this.appendLine(`
@@ -321,8 +320,8 @@ class TerminalController {
   printHelp() {
     this.appendLine(`
 <div class="term-help-table">
-  <div class="term-help-row"><span class="term-cmd font-bold">about</span> <span class="term-desc">Display profile summary, focus, and status</span></div>
-  <div class="term-help-row"><span class="term-cmd font-bold">experience</span> <span class="term-desc">Inspect engineering roles & highlights</span></div>
+  <div class="term-help-row"><span class="term-cmd font-bold">about</span> <span class="term-desc">Display profile summary and focus</span></div>
+  <div class="term-help-row"><span class="term-cmd font-bold">experience</span> <span class="term-desc">Inspect professional experience & highlights</span></div>
   <div class="term-help-row"><span class="term-cmd font-bold">skills</span> <span class="term-desc">Show categorized AI/ML and engineering skill matrix</span></div>
   <div class="term-help-row"><span class="term-cmd font-bold">projects</span> <span class="term-desc">List GitHub repositories and technical summaries</span></div>
   <div class="term-help-row"><span class="term-cmd font-bold">research</span> <span class="term-desc">View IEEE publication & concurrency deep learning paper</span></div>
@@ -332,7 +331,7 @@ class TerminalController {
   <div class="term-help-row"><span class="term-cmd font-bold">portfolio</span> <span class="term-desc">Open link to portfolio website</span></div>
   <div class="term-help-row"><span class="term-cmd font-bold">read &lt;id&gt;</span> <span class="term-desc">Open article reader modal (e.g. read 1)</span></div>
   <div class="term-help-row"><span class="term-cmd font-bold">resume</span> <span class="term-desc">Get instructions to receive latest resume</span></div>
-  <div class="term-help-row"><span class="term-cmd font-bold">stats</span> <span class="term-desc">Inspect engineering metrics & system benchmarks</span></div>
+  <div class="term-help-row"><span class="term-cmd font-bold">stats</span> <span class="term-desc">Inspect live visitor metrics & portfolio summary</span></div>
   <div class="term-help-row"><span class="term-cmd font-bold">contact</span> <span class="term-desc">Get direct email, Substack, and social channels</span></div>
   <div class="term-help-row"><span class="term-cmd font-bold">theme &lt;name&gt;</span> <span class="term-desc">Change UI palette (system, dark, matrix, dracula, light)</span></div>
   <div class="term-help-row"><span class="term-cmd font-bold">clear</span> <span class="term-desc">Clear the terminal screen</span></div>

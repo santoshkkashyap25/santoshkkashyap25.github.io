@@ -8,8 +8,7 @@ const SITE_CONFIG = {
     shortName: "Santosh K.",
     handle: "santoshkkashyap25",
     role: "AI / ML Engineer",
-    statusText: "Open to AI/ML Engineering & GenAI Roles",
-    bio: "AI / ML Engineer focused on designing intelligent systems, machine learning pipelines, generative AI solutions, and deep learning architectures.",
+    bio: "AI & ML Engineer bridging deep learning research with production RAG, multi-agent runtimes, and MLOps.",
     location: "India",
     email: "santoshkkashyap25@gmail.com",
     github: "https://github.com/santoshkkashyap25",
@@ -21,99 +20,58 @@ const SITE_CONFIG = {
 
   skills: [
     {
-      category: "GenAI & Agentic Systems",
-      icon: "cpu",
-      skills: [
-        { name: "LangGraph / LangChain", level: "Expert", tag: "Workflows" },
-        { name: "Model Context Protocol (MCP)", level: "Expert", tag: "Protocols" },
-        { name: "LiteLLM & Dynamic Routing", level: "Expert", tag: "Inference" },
-        { name: "Tool & Function Calling", level: "Expert", tag: "Agents" },
-        { name: "Guardrails (HarmBench / IFEval)", level: "Expert", tag: "Safety" },
-        { name: "Prompt Hierarchy & Jailbreak Defense", level: "Expert", tag: "Security" },
-        { name: "Token Streaming (Groq / Gemini)", level: "Expert", tag: "Low Latency" }
-      ]
+      category: "GenAI & AI Agents",
+      skills: ["LLMs", "RAG", "Multi-Agent Systems", "LangChain", "LangGraph", "LiteLLM", "MCP", "Tool Calling"]
     },
     {
-      category: "Search & Vector Retrieval",
-      icon: "network",
-      skills: [
-        { name: "Elasticsearch Hybrid Search", level: "Expert", tag: "Enterprise" },
-        { name: "MongoDB Atlas Vector Search", level: "Expert", tag: "HNSW" },
-        { name: "BM25Okapi Lexical Re-Ranking", level: "Expert", tag: "Sparse Search" },
-        { name: "FAISS & ChromaDB", level: "Advanced", tag: "Vector Index" },
-        { name: "Weaviate Vector DB", level: "Advanced", tag: "Storage" },
-        { name: "Reciprocal Rank Fusion (RRF)", level: "Expert", tag: "Hybrid Search" }
-      ]
+      category: "Fine-Tuning & Evals",
+      skills: ["SFT", "PEFT (LoRA/QLoRA)", "TRL", "Unsloth", "LLM-as-a-Judge", "Red-Teaming", "Safety Guardrails", "Privacy / MIA Audits", "HarmBench / IFEval"]
     },
     {
-      category: "Machine Learning & MLOps",
-      icon: "server",
-      skills: [
-        { name: "PyTorch & PyTorch Geometric", level: "Expert", tag: "Deep Learning" },
-        { name: "INT8 Quantization & ONNX Runtime", level: "Expert", tag: "Inference Speed" },
-        { name: "TensorFlow & scikit-learn", level: "Advanced", tag: "ML Frameworks" },
-        { name: "MLflow Model Tracking", level: "Advanced", tag: "Lifecycle" },
-        { name: "Kolmogorov-Smirnov Drift Testing", level: "Expert", tag: "Monitoring" },
-        { name: "Probability Calibration (Isotonic)", level: "Expert", tag: "Class Imbalance" },
-        { name: "Graph Neural Networks (GCN/GAT)", level: "Advanced", tag: "Graph AI" }
-      ]
+      category: "ML & Deep Learning",
+      skills: ["PyTorch", "TensorFlow", "Hugging Face", "scikit-learn", "XGBoost", "GNNs (PyTorch Geometric)", "NLP", "spaCy", "Probability Calibration"]
     },
     {
-      category: "Cloud & AI Infrastructure",
-      icon: "code",
-      skills: [
-        { name: "FastAPI Async Microservices", level: "Expert", tag: "Inference APIs" },
-        { name: "Redis In-Memory Caching", level: "Expert", tag: "Low Latency" },
-        { name: "Docker & Containerization", level: "Expert", tag: "Containers" },
-        { name: "AWS Cloud Infrastructure", level: "Advanced", tag: "Cloud Deployment" },
-        { name: "PostgreSQL & SQLite", level: "Advanced", tag: "Databases" }
-      ]
+      category: "MLOps & Backend",
+      skills: ["Python", "SQL", "FastAPI", "Django", "ONNX (INT8)", "MLflow", "Drift Monitoring (KS)", "Pytest"]
+    },
+    {
+      category: "Search & Databases",
+      skills: ["Elasticsearch", "MongoDB (HNSW)", "FAISS", "ChromaDB", "Weaviate", "BM25", "Redis", "PostgreSQL", "MySQL"]
+    },
+    {
+      category: "Cloud & Tooling",
+      skills: ["Docker", "AWS", "Linux", "Git", "GitHub Actions", "Claude Code"]
     }
   ],
 
   experience: [
     {
-      company: "Tecorb Technologies",
-      role: "AI / ML Engineer",
-      location: "Noida, Uttar Pradesh",
-      period: "Nov 2025 – Present",
-      type: "Full-Time",
+      role: "Professional Experience",
+      company: "",
+      location: "",
+      period: "",
+      type: "",
       highlights: [
-        "Architected dual-source parallel RAG retrieval pipelines using MongoDB Atlas HNSW Vector Search and all-MiniLM-L6-v2, cutting retrieval latency by 50% (500ms → 250ms) across concurrent knowledge stores.",
-        "Engineered deterministic cosine-similarity relevance gating (≥ 0.3) that short-circuits LLM generation for out-of-scope context, eliminating unnecessary token expenditure and preventing hallucinations.",
-        "Built a thread-safe 2-tier caching subsystem (L1 in-memory TTL + L2 Redis across Uvicorn workers) achieving <1ms response times for cache hits with automated auditing across 5 quality dimensions.",
-        "Designed and implemented multi-layered LLM safety and jailbreak guardrails via prompt hierarchy decoupling, achieving a 100% refusal rate across 198 HarmBench vectors.",
-        "Constructed empirical LLM evaluation harnesses benchmarking persona fidelity, instruction following (IFEval), and capability retention across multiple model families.",
-        "Engineered containerized multi-channel agent runtimes streaming inference across WhatsApp, Telegram, and Slack via LiteLLM dynamic routing and advisory-register gating."
+        "Architected a multi-stage async FastAPI reasoning-synthesis pipeline converting unstructured domain documents into sanitized modular context schemas, pairing two-tier LLM routing (~70% API cost reduction) with prompt-versioned SHA-256 hierarchical caching and NetworkX AST/semantic knowledge graphs.",
+        "Engineered an order-debiased LLM-as-a-Judge evaluation harness (Llama-3.3-70B) across synthetic test personas, achieving 98% blind identification, 100% inter-persona separability, 0.84 held-out stance alignment, and 1.0× MMLU / 1.10× IFEval capability retention.",
+        "Implemented layered privacy and adversarial safety defenses—deterministic PII redaction, 8-gram Membership Inference Attack audits, and immutable safety guardrails—achieving 0% synthetic canary leakage, low source-overlap memorization (≤12 words), 100% HarmBench adversarial refusal, and 97.5% consultative-register compliance.",
+        "Built a containerized multi-channel streaming agent runtime (WhatsApp, Telegram, Slack) with MCP tool integrations (Notion, Jira, Google Drive), LiteLLM provider fallback, modular context injection, and atomic SSE token metering on PostgreSQL.",
+        "Reduced dual-source RAG latency by 50% (500ms to 250ms) via concurrent async MongoDB Atlas HNSW and FAISS retrieval using OpenAI text-embedding-3-large (1024-d MRL), PyMuPDF/Tesseract OCR ingestion, and similarity-threshold gating to curb ungrounded LLM calls.",
+        "Designed a bounded (2-step) 4-action query-routing policy (rewriting, expansion, filtering, generation) using epsilon-greedy exploration (0.2) and softmax selection over student intent/confusion states with a DPO-inspired pairwise feedback loop.",
+        "Orchestrated Groq (Llama 4) and Google Gemini via LangChain/LiteLLM for multilingual (English, Hindi, Hinglish) confusion diagnosis and retry-validated structured quizzes, accelerated by per-worker L1 TTL (<1ms hits), shared L2 Redis caching across 4 Uvicorn workers, and 5-dimension automated response auditing.",
+        "Fine-tuned text-only MedGemma-4B via PEFT (LoRA/QLoRA), PyTorch, Hugging Face, TRL, and Unsloth for an internal domain-adaptation prototype, benchmarking adapted outputs against base behavior to evaluate alignment trade-offs.",
+        "Developed conversational RAG workflows for BestViewsReviews (BVR) using LangChain, Elasticsearch, and LLMs across 18.6M+ product reviews spanning 1,500+ categories.",
+        "Delivered multi-turn conversation memory, product recommendation workflows, and streaming responses for BVR to enable interactive real-time product discovery.",
+        "Automated PDF ingestion, OCR text extraction, and metadata-parsing pipelines for PartsGenie to structure multi-hundred-page automotive and technical manuals for retrieval.",
+        "Integrated Elasticsearch-backed retrieval with tool/function calling, structured prompting, and conversational context across PartsGenie to power grounded technical Q&A.",
+        "Constructed statistical NLP text-processing, feature-extraction, and classification pipelines using Python and scikit-learn."
       ],
-      stack: ["MongoDB Atlas Vector", "FastAPI", "Redis", "LiteLLM", "HarmBench & IFEval", "Docker", "PostgreSQL", "Python"]
-    },
-    {
-      company: "Shorthills AI",
-      role: "Software Development Engineer (SDE 1)",
-      location: "Gurugram, Haryana",
-      period: "Sep 2024 – Aug 2025",
-      type: "Full-Time",
-      highlights: [
-        "Developed conversational AI chatbots and multi-turn product research workflows analyzing 18.6M+ unstructured reviews across 1,500+ categories.",
-        "Built enterprise RAG conversational pipelines using LangChain, Elasticsearch, and LLMs for grounded, context-aware answer generation.",
-        "Architected automated document ingestion and preprocessing pipelines (OCR, structured text parsing, metadata extraction) for multi-hundred-page technical manuals.",
-        "Implemented function and tool calling, conversational memory persistence, dynamic recommendation flows, and token streaming for responsive chat interfaces.",
-        "Engineered an automated root-cause analysis assistant surfacing diagnostic failure modes and historical remediation patterns from technical datasets."
-      ],
-      stack: ["LangChain", "Elasticsearch", "FastAPI", "OCR & Document AI", "Prompt Engineering", "Python"]
-    },
-    {
-      company: "KVCH Pvt. Ltd.",
-      role: "Machine Learning Intern",
-      location: "Noida, Uttar Pradesh",
-      period: "Feb 2021 – Jul 2021",
-      type: "Internship",
-      highlights: [
-        "Engineered text processing, feature extraction, and NLP classification pipelines using Python and scikit-learn.",
-        "Conducted exploratory data analysis, dataset preprocessing, and baseline machine learning model evaluations."
-      ],
-      stack: ["Python", "scikit-learn", "NLP", "Data Preprocessing"]
+      stack: [
+        "FastAPI", "LangChain", "LiteLLM", "MCP", "PEFT (LoRA/QLoRA)", "TRL & Unsloth",
+        "PyTorch", "Hugging Face", "MongoDB Atlas (HNSW)", "Elasticsearch", "FAISS",
+        "Redis", "PostgreSQL", "NetworkX", "Docker", "scikit-learn", "Python"
+      ]
     }
   ],
 
@@ -125,8 +83,9 @@ const SITE_CONFIG = {
     url: "https://ieeexplore.ieee.org/document/11398187/",
     summary: "A collaborative deep learning research framework for automated data race detection in OpenMP parallel computing programs using Abstract Syntax Trees (ASTs), text vectorization, neural embeddings, and a Deep Convolutional Neural Network (DCNN).",
     highlights: [
-      "Co-authored research achieving 89.60% accuracy and 89.60% F1-score on synchronization-based parallel datasets, outperforming baseline CNN approaches.",
-      "Engineered random-search hyperparameter optimization with early stopping, model checkpointing, and ReduceLROnPlateau dynamic scheduling."
+      "Developed a deep learning framework detecting data races in OpenMP programs using Abstract Syntax Trees (ASTs), text vectorization, embeddings, and a Deep Convolutional Neural Network (DCNN).",
+      "Applied random-search hyperparameter optimization with Early Stopping, Model Checkpointing, and ReduceLROnPlateau to improve model performance.",
+      "Achieved 89.60% accuracy and 89.60% F1-score on synchronization-based datasets, outperforming baseline CNN approaches."
     ],
     tags: ["Deep Learning", "AST Analysis", "OpenMP Concurrency", "DCNN", "Hyperparameter Optimization", "IEEE"]
   },
@@ -136,33 +95,34 @@ const SITE_CONFIG = {
       institution: "Malaviya National Institute of Technology (MNIT), Jaipur",
       degree: "M.Tech in Computer Science and Engineering",
       period: "Aug 2022 – Jun 2024",
-      grade: "",
-      details: "Focused on machine learning algorithms, deep learning architectures, and generative AI systems."
+      grade: "CGPA: 8.47/10",
+      details: "Coursework and research in High-Performance Computing (HPC), Distributed Systems, and Machine Learning."
     },
     {
       institution: "Himachal Pradesh Technical University, Hamirpur",
       degree: "B.Tech in Computer Science and Engineering",
       period: "Aug 2017 – Jun 2021",
-      grade: "Gold Medalist (University First Rank)",
-      details: "Strong foundations in computer systems, algorithms, mathematics, and software engineering."
+      grade: "CGPA: 8.99/10 • University Gold Medalist",
+      details: "Ranked 1st across all HPTU-affiliated engineering colleges."
     }
   ],
 
   projects: [
     {
       id: "live-rag-fact-checker",
-      title: "FactGuard AI (Live RAG Fact-Checker)",
+      title: "FactGuard AI (Fact Verification Engine)",
       category: "rag",
       categoryName: "RAG & GenAI",
       badge: "RAG & AGENTS",
       stars: 1,
-      shortDescription: "Real-time fact-checking system verifying claim veracity against live web intelligence (DuckDuckGo + Wikipedia) with BM25Okapi re-ranking, multi-provider LLMs, and 100% offline Ollama inference.",
+      shortDescription: "Real-time open-web RAG fact verification engine with live citation grounding, 4-tier domain-trust ranking, red-team hardened claim extraction, and SSE streaming.",
       highlights: [
-        "Published Python SDK (factguard-ai on PyPI) and Chrome companion extension (MV3)",
-        "80.0% accuracy (16/20) on held-out test set; zero false positives (0 of 8 false claims judged True)",
-        "100% resilience across 28 adversarial regression test vectors (prompt injection, unit swaps, retracted science)"
+        "Parallelized a concurrent open-web RAG pipeline across Wikipedia, DuckDuckGo, and Brave Search with Trafilatura article extraction, grounding citations to live sources without static pre-indexed corpora.",
+        "Combined BM25Okapi phrase boosting with 4-tier domain-trust weighting, lifting N=300 held-out 4-class accuracy by +5.4 pts over raw search (p=0.0365) and cutting hypothesis hallucinations (69.3% vs. 44.0% abstention recall).",
+        "Hardened spaCy claim extraction (homoglyph normalization, injection stripping) with Groq/Ollama/LiteLLM routing under 4-class epistemic rules, defending 28/28 red-team vectors with Pydantic and citation validation.",
+        "Shipped a multi-stage Dockerized FastAPI service with SSE streaming, atomic disk-persisted TTL/FIFO caching, JSONL stage telemetry, and the factguard-ai PyPI SDK backed by GitHub Actions CI."
       ],
-      technologies: ["FastAPI", "Ollama", "Groq", "BM25Okapi", "PyPI SDK", "Docker", "TypeScript"],
+      technologies: ["FastAPI", "spaCy", "Groq", "Ollama", "LiteLLM", "Trafilatura", "BM25Okapi", "Docker", "PyPI SDK"],
       githubUrl: "https://github.com/santoshkkashyap25/live-rag-fact-checker",
       demoUrl: "https://factguard-1gge.onrender.com/",
       writeupUrl: "https://santosh25.vercel.app/projects/llm-fact-checker",
@@ -189,18 +149,18 @@ const SITE_CONFIG = {
     },
     {
       id: "sentiment-analysis",
-      title: "Sentiment Analysis Engine (INT8 Quantized)",
+      title: "Sentiment Analysis & MLOps",
       category: "mlops",
       categoryName: "MLOps & Inference",
       badge: "INT8 ONNX",
       stars: 1,
-      shortDescription: "Customer sentiment classification system powered by INT8 quantized RoBERTa with calibrated negative recall (>90%) and real-time Kolmogorov-Smirnov drift monitoring.",
+      shortDescription: "Customer sentiment classification system powered by fine-tuned RoBERTa-base quantized to INT8 ONNX with threshold-calibrated churn-risk triage and sliding-window Kolmogorov–Smirnov drift monitoring.",
       highlights: [
-        "4x inference latency reduction via INT8 post-training quantization on ONNX Runtime",
-        "Strictly calibrated negative recall (>90%) to catch high-risk churn signals",
-        "Continuous statistical drift monitoring using Kolmogorov-Smirnov hypothesis tests"
+        "Fine-tuned RoBERTa-base on 120K customer reviews (Cosine Annealing, SWA, FP16), achieving 85.28% accuracy (84.58% weighted F1) on a 12K held-out set and lifting Negative Recall from 85.22% to 90.34% (84.95% Negative F1)",
+        "Quantized RoBERTa to INT8 ONNX, shrinking model size by 75% (477 MB to 120.6 MB) and runtime RAM by 50–74%; deployed via FastAPI with ONNX → PyTorch → GBDT fallback and Head/Tail truncation (+4.67% on long reviews)",
+        "Built SQLite-backed MLOps monitoring with sliding-window Kolmogorov–Smirnov drift detection, Slack/HTTP webhook alerts, and a PyPI SDK/CLI backed by 297 automated tests and GitHub Actions CI"
       ],
-      technologies: ["RoBERTa", "INT8 Quantization", "ONNX Runtime", "FastAPI", "Drift Detection", "Python"],
+      technologies: ["PyTorch", "RoBERTa", "INT8 ONNX", "FastAPI", "Docker", "Drift Detection", "PyPI SDK"],
       githubUrl: "https://github.com/santoshkkashyap25/sentiment-analysis",
       demoUrl: "https://sentipulse-q0mx.onrender.com/",
       writeupUrl: "https://santosh25.vercel.app/projects/sentiment-analysis",
@@ -287,14 +247,14 @@ const SITE_CONFIG = {
 
   terminalCommands: {
     help: "List available commands: `about`, `experience`, `projects`, `research`, `education`, `skills`, `blog`, `portfolio`, `resume`, `stats`, `contact`, `theme [system|dark|matrix|dracula|light]`, `clear`, `gui`",
-    about: "Santosh Kumar Kashyap - AI/ML Engineer focused on machine learning systems, deep learning, and generative AI.",
-    experience: "Tecorb Technologies (AI/ML Engineer), Shorthills AI (SDE 1), KVCH (ML Intern). Type `experience` in terminal.",
+    about: "Santosh Kumar Kashyap - AI & ML Engineer bridging deep learning research with production RAG, multi-agent runtimes, and MLOps.",
+    experience: "Professional experience across multi-stage RAG, agentic runtimes, LLM evals & safety guardrails, PEFT fine-tuning, and production ML pipelines. Type `experience` in terminal.",
     research: "SafeCode: Enhancing Data Race Detection in OpenMP Through Hyperparameter-Optimised DCNN [IEEE Publication]: https://ieeexplore.ieee.org/document/11398187/",
-    education: "M.Tech CSE from MNIT Jaipur, B.Tech CSE from HPTU (Gold Medalist)",
+    education: "M.Tech CSE from MNIT Jaipur (CGPA: 8.47/10), B.Tech CSE from HPTU (CGPA: 8.99/10, University Gold Medalist)",
     portfolio: "Portfolio Website: https://santosh25.vercel.app/",
     resume: "To get my latest comprehensive resume, send an email to santoshkkashyap25@gmail.com with subject 'Resume Request'.",
-    stats: "Uptime: 99.98% | Active Models: 5+ Deployed | Primary Stack: PyTorch, LangGraph, FastAPI, ONNX",
-    skills: "Categories: GenAI & Agentic Systems, Search & Vector Retrieval, Machine Learning & MLOps, Cloud & AI Infrastructure.",
+    stats: "Open-source repositories, technical articles, live visitor analytics, and primary stack (PyTorch, LangChain, LangGraph, FastAPI, ONNX Runtime).",
+    skills: "Categories: GenAI & AI Agents, Fine-Tuning & Evals, ML & Deep Learning, MLOps & Backend, Search & Databases, Cloud & Tooling.",
     contact: "Email: santoshkkashyap25@gmail.com | Portfolio: https://santosh25.vercel.app/ | GitHub: https://github.com/santoshkkashyap25 | LinkedIn: https://www.linkedin.com/in/santoshkkashyap25/ | Substack: https://substack.com/@skknotes",
     clear: "Clear terminal buffer"
   }
