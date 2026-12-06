@@ -30,30 +30,65 @@ class PortfolioApp {
     this.initAnalytics();
   }
 
-  initAnalytics() {
+  syncAnalyticsOptOut() {
     try {
-      const isLocal =
-        window.location.hostname === "localhost" ||
-        window.location.hostname === "127.0.0.1";
-      const sessionKey = "skk_viewed_gh_page";
-      const alreadyViewed = sessionStorage.getItem(sessionKey) === "1";
-      const apiUrl =
-        "https://santosh25.vercel.app/api/views";
+      const params = new URLSearchParams(window.location.search);
+      const flag = params.get("notrack");
+      if (flag === "1") {
+        localStorage.setItem("skk_ignore_analytics", "1");
+      } else if (flag === "0") {
+        localStorage.removeItem("skk_ignore_analytics");
+      }
+      return localStorage.getItem("skk_ignore_analytics") === "1";
+    } catch {
+      return false;
+    }
+  }
 
+  shouldTrackAnalytics() {
+    const isProdHost = window.location.hostname === "santoshkkashyap25.github.io";
+    return isProdHost && !this.syncAnalyticsOptOut();
+  }
+
+  getOrCreateVisitorId() {
+    try {
       let visitorId = localStorage.getItem("skk_visitor_id") || "";
       if (!visitorId && typeof crypto !== "undefined" && crypto.randomUUID) {
         visitorId = crypto.randomUUID();
         localStorage.setItem("skk_visitor_id", visitorId);
       }
+      return visitorId;
+    } catch {
+      return "";
+    }
+  }
 
-      if (!isLocal && !alreadyViewed) {
+  initAnalytics() {
+    const apiUrl = "https://santosh25.vercel.app/api/views";
+    try {
+      const optedOut = this.syncAnalyticsOptOut();
+      const counterPill = document.getElementById("footer-visitor-counter");
+      if (counterPill && optedOut) {
+        counterPill.title = "Analytics tracking paused on this browser";
+      }
+
+      const sessionKey = "skk_viewed_gh_page";
+      let alreadyViewed = false;
+      try {
+        alreadyViewed = sessionStorage.getItem(sessionKey) === "1";
+      } catch {}
+
+      if (this.shouldTrackAnalytics() && !alreadyViewed) {
+        const visitorId = this.getOrCreateVisitorId();
         fetch(apiUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ slug: "github-page", visitorId }),
         })
           .then((res) => {
-            if (res.ok) sessionStorage.setItem(sessionKey, "1");
+            if (res.ok) {
+              try { sessionStorage.setItem(sessionKey, "1"); } catch {}
+            }
             this.fetchGlobalStats(apiUrl);
           })
           .catch(() => {
@@ -62,7 +97,9 @@ class PortfolioApp {
       } else {
         this.fetchGlobalStats(apiUrl);
       }
-    } catch {}
+    } catch {
+      this.fetchGlobalStats(apiUrl);
+    }
   }
 
   fetchGlobalStats(apiUrl) {
@@ -476,21 +513,23 @@ class PortfolioApp {
     try {
       const articleSlug = `writing-${post.slug}`;
       const apiUrl = "https://santosh25.vercel.app/api/views";
-      const visitorId = localStorage.getItem("skk_visitor_id") || "";
-      const isLocal =
-        window.location.hostname === "localhost" ||
-        window.location.hostname === "127.0.0.1";
       const sessionKey = `skk_viewed_${post.slug}`;
-      const alreadyViewed = sessionStorage.getItem(sessionKey) === "1";
+      let alreadyViewed = false;
+      try {
+        alreadyViewed = sessionStorage.getItem(sessionKey) === "1";
+      } catch {}
 
-      if (!isLocal && !alreadyViewed) {
+      if (this.shouldTrackAnalytics() && !alreadyViewed) {
+        const visitorId = this.getOrCreateVisitorId();
         fetch(apiUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ slug: articleSlug, visitorId }),
         })
           .then((res) => {
-            if (res.ok) sessionStorage.setItem(sessionKey, "1");
+            if (res.ok) {
+              try { sessionStorage.setItem(sessionKey, "1"); } catch {}
+            }
             return res.ok ? res.json() : null;
           })
           .then((stats) => {
