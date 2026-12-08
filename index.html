@@ -7,9 +7,10 @@
   
   <!-- SEO Meta Tags -->
   <meta name="description" content="Portfolio and Technical Blog of Santosh Kumar Kashyap - AI & ML Engineer bridging deep learning research with production RAG, multi-agent runtimes, and MLOps.">
-  <meta name="keywords" content="Santosh Kumar Kashyap, AI Engineer, Machine Learning, GenAI, RAG, LangGraph, ONNX, PyTorch, PyTorch Geometric, FastAPI, MLOps">
+  <meta name="keywords" content="Santosh Kumar Kashyap, AI Engineer, Machine Learning, GenAI, DSPy, Prompt Optimization, LLM Evaluation, Model Context Protocol, RAG, LangGraph, ONNX, PyTorch, PyTorch Geometric, FastAPI, MLOps">
   <meta name="author" content="Santosh Kumar Kashyap">
   <link rel="canonical" href="https://santoshkkashyap25.github.io/">
+  <link rel="alternate" type="application/rss+xml" title="Santosh Kumar Kashyap — Notes &amp; Technical Writing" href="https://santosh25.vercel.app/feed.xml">
 
   <!-- OpenGraph / Social Meta Tags -->
   <meta property="og:locale" content="en_US">
@@ -18,16 +19,16 @@
   <meta property="og:url" content="https://santoshkkashyap25.github.io/">
   <meta property="og:title" content="Santosh Kumar Kashyap | AI / ML Engineer">
   <meta property="og:description" content="AI & ML Engineer bridging deep learning research with production RAG, multi-agent runtimes, and MLOps. Explore open-source repositories and engineering deep-dives.">
-  <meta property="og:image" content="https://santoshkkashyap25.github.io/assets/icon.png">
-  <meta property="og:image:width" content="500">
-  <meta property="og:image:height" content="500">
+  <meta property="og:image" content="https://santoshkkashyap25.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Santosh Kumar Kashyap - AI / ML Engineer">
 
   <!-- Twitter Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Santosh Kumar Kashyap | AI / ML Engineer">
   <meta name="twitter:description" content="AI & ML Engineer bridging deep learning research with production RAG, multi-agent runtimes, and MLOps.">
-  <meta name="twitter:image" content="https://santoshkkashyap25.github.io/assets/icon.png">
+  <meta name="twitter:image" content="https://santoshkkashyap25.github.io/assets/og-image.png">
   <meta name="twitter:image:alt" content="Santosh Kumar Kashyap - AI / ML Engineer">
 
   <!-- Favicon & Device Icons -->
@@ -94,6 +95,50 @@
       },
       {
         "@type": "TechArticle",
+        "@id": "https://santoshkkashyap25.github.io/#dspy-explained-from-first-principles",
+        "headline": "DSPy Explained from First Principles: Stop Hand-Tuning Prompts",
+        "description": "Why handcrafted prompt strings break when models or pipelines change, how DSPy separates what an LLM should do from how it is prompted, and how optimizers from BootstrapFewShot to GEPA compile better programs from data.",
+        "url": "https://santosh25.vercel.app/writing/dspy-explained-from-first-principles",
+        "inLanguage": "en",
+        "author": {
+          "@id": "https://santoshkkashyap25.github.io/#person"
+        },
+        "publisher": {
+          "@id": "https://santoshkkashyap25.github.io/#person"
+        },
+        "datePublished": "2026-12-09",
+        "keywords": [
+          "DSPy",
+          "LLM Engineering",
+          "Prompt Optimization",
+          "GEPA",
+          "MIPROv2"
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://santoshkkashyap25.github.io/#mcp-explained-from-first-principles",
+        "headline": "Model Context Protocol (MCP) Explained from First Principles",
+        "description": "A first-principles breakdown of Model Context Protocol (MCP): why agentic AI needs a universal standard instead of fragmented integrations, how MCP clients and servers talk over stdio and Streamable HTTP, and how MCP fits with skills and plugins.",
+        "url": "https://santosh25.vercel.app/writing/mcp-explained-from-first-principles",
+        "inLanguage": "en",
+        "author": {
+          "@id": "https://santoshkkashyap25.github.io/#person"
+        },
+        "publisher": {
+          "@id": "https://santoshkkashyap25.github.io/#person"
+        },
+        "datePublished": "2026-10-15",
+        "keywords": [
+          "MCP",
+          "AI Agents",
+          "Protocols",
+          "Tool Calling",
+          "System Design"
+        ]
+      },
+      {
+        "@type": "TechArticle",
         "@id": "https://santoshkkashyap25.github.io/#the-1-bit-revolution",
         "headline": "The 1-Bit Revolution: The AI That Runs on Just Three Numbers",
         "description": "What if we have been scaling the wrong thing in AI? How native 1.58-bit ternary architectures [-1, 0, +1] break the compute curve, cut memory by 80%, and challenge the assumption that intelligence requires floating-point precision.",
@@ -120,8 +165,8 @@
   </script>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/style.css?v=1.1">
+  <link rel="stylesheet" href="css/components.css?v=1.1">
 </head>
 <body>
 
@@ -214,7 +259,7 @@
                 <line x1="16" y1="17" x2="8" y2="17"></line>
                 <polyline points="10 9 9 9 8 9"></polyline>
               </svg>
-              <span>Get Resume</span>
+              <span>Request Resume</span>
             </a>
             <a href="#blog" class="btn btn-outline font-mono">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -569,11 +614,6 @@
 
       <div class="reader-titlebar">
         <div class="reader-titlebar-left">
-          <div class="window-dots">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-yellow"></span>
-            <span class="dot dot-green"></span>
-          </div>
           <span class="reader-titlebar-title font-mono" id="reader-title">Article Reader</span>
         </div>
         <button class="reader-close-btn font-mono" id="reader-close-btn" aria-label="Close reader modal">
@@ -616,10 +656,10 @@
 
   <!-- Core Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
-  <script src="js/config.js?v=2.1"></script>
-  <script src="js/markdown-renderer.js?v=1.5"></script>
-  <script src="js/portfolio-rag.js?v=2.2"></script>
-  <script src="js/command-palette.js?v=1.7"></script>
-  <script src="js/app.js?v=1.8"></script>
+  <script src="js/config.js?v=2.2"></script>
+  <script src="js/markdown-renderer.js?v=1.6"></script>
+  <script src="js/portfolio-rag.js?v=2.3"></script>
+  <script src="js/command-palette.js?v=1.8"></script>
+  <script src="js/app.js?v=1.9"></script>
 </body>
 </html>

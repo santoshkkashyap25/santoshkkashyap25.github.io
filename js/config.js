@@ -20,6 +20,10 @@ const SITE_CONFIG = {
 
   skills: [
     {
+      category: "Languages & Backend",
+      skills: ["Python", "SQL", "FastAPI", "Django"]
+    },
+    {
       category: "GenAI & AI Agents",
       skills: ["LLMs", "RAG", "Multi-Agent Systems", "LangChain", "LangGraph", "LiteLLM", "MCP", "Tool Calling"]
     },
@@ -32,16 +36,16 @@ const SITE_CONFIG = {
       skills: ["PyTorch", "TensorFlow", "Hugging Face", "scikit-learn", "XGBoost", "GNNs (PyTorch Geometric)", "NLP", "spaCy", "Probability Calibration"]
     },
     {
-      category: "MLOps & Backend",
-      skills: ["Python", "SQL", "FastAPI", "Django", "ONNX (INT8)", "MLflow", "Drift Monitoring (KS)", "Pytest"]
+      category: "MLOps & Testing",
+      skills: ["ONNX (INT8)", "MLflow", "Drift Monitoring (KS)", "JSONL Telemetry", "Pytest"]
     },
     {
-      category: "Search & Databases",
-      skills: ["Elasticsearch", "MongoDB (HNSW)", "FAISS", "ChromaDB", "Weaviate", "BM25", "Redis", "PostgreSQL", "MySQL"]
+      category: "Databases & Search",
+      skills: ["PostgreSQL", "MySQL", "Redis", "Elasticsearch", "MongoDB (HNSW)", "FAISS", "ChromaDB", "Weaviate", "BM25"]
     },
     {
       category: "Cloud & Tooling",
-      skills: ["Docker", "AWS", "Linux", "Git", "GitHub Actions", "Claude Code"]
+      skills: ["AWS", "Docker", "Linux", "Git", "GitHub Actions", "Claude Code"]
     }
   ],
 
@@ -224,6 +228,16 @@ const SITE_CONFIG = {
 
   blogPosts: [
     {
+      slug: "dspy-explained-from-first-principles",
+      title: "DSPy Explained from First Principles: Stop Hand-Tuning Prompts",
+      summary: "Why handcrafted prompt strings break when models or pipelines change, how DSPy separates what an LLM should do from how it is prompted, and how optimizers from BootstrapFewShot to GEPA compile better programs from data.",
+      date: "December 2026",
+      readTime: "6 min read",
+      category: "AI Systems Engineering",
+      tags: ["DSPy", "LLM Engineering", "Prompt Optimization", "AI Systems", "GenAI"],
+      markdownFile: "posts/dspy-explained-from-first-principles.md"
+    },
+    {
       slug: "mcp-explained-from-first-principles",
       title: "Model Context Protocol (MCP) Explained from First Principles",
       summary: "A first-principles breakdown of Model Context Protocol (MCP): why agentic AI needs a universal standard instead of fragmented integrations, how MCP clients and servers talk over stdio and Streamable HTTP, and how MCP fits with skills and plugins.",
@@ -254,7 +268,7 @@ const SITE_CONFIG = {
     portfolio: "Portfolio Website: https://santosh25.vercel.app/",
     resume: "To get my latest comprehensive resume, send an email to santoshkkashyap25@gmail.com with subject 'Resume Request'.",
     stats: "Open-source repositories, technical articles, live visitor analytics, and primary stack (PyTorch, LangChain, LangGraph, FastAPI, ONNX Runtime).",
-    skills: "Categories: GenAI & AI Agents, Fine-Tuning & Evals, ML & Deep Learning, MLOps & Backend, Search & Databases, Cloud & Tooling.",
+    skills: "Categories: Languages & Backend, GenAI & AI Agents, Fine-Tuning & Evals, ML & Deep Learning, MLOps & Testing, Databases & Search, Cloud & Tooling.",
     contact: "Email: santoshkkashyap25@gmail.com | Portfolio: https://santosh25.vercel.app/ | GitHub: https://github.com/santoshkkashyap25 | LinkedIn: https://www.linkedin.com/in/santoshkkashyap25/ | Substack: https://substack.com/@skknotes",
     clear: "Clear terminal buffer"
   }

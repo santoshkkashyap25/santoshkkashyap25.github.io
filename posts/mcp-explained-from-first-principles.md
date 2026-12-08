@@ -451,3 +451,9 @@ Once you understand the fundamentals, modern MCP implementations unlock sophisti
 * **Human-in-the-Loop Approval Gates**: Critical MCP tool calls (such as `drop_table` or `wire_funds`) can trigger interactive authorization prompts in the host client before execution.
 
 MCP transforms generative AI from an isolated text predictor into an interconnected, capable operating system. By standardizing the boundary between language models and physical systems, it provides the foundation upon which real-world agentic software is built.
+
+## References & Further Reading
+
+- **Official Documentation & Specification:** [modelcontextprotocol.io](https://modelcontextprotocol.io/)
+- **Protocol Repository & Schemas:** [modelcontextprotocol/modelcontextprotocol](https://github.com/modelcontextprotocol/modelcontextprotocol) on GitHub
+- **Interactive Version:** [santosh25.vercel.app/writing/mcp-explained-from-first-principles](https://santosh25.vercel.app/writing/mcp-explained-from-first-principles)

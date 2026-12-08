@@ -49,13 +49,17 @@ const MarkdownRenderer = {
       return `<div class="table-responsive"><table class="md-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
     });
 
-    // Unordered Lists
-    src = src.replace(/^\s*[-*+]\s+(.*)$/gim, '<li class="md-li">$1</li>');
-    src = src.replace(/(<li class="md-li">[\s\S]*?<\/li>)/g, (match) => {
-      return `<ul class="md-ul">${match}</ul>`;
-    });
-    // Deduplicate nested </ul><ul class="md-ul">
+    // Ordered & Unordered Lists
+    src = src.replace(/^\s*\d+\.\s+(.*)$/gim, '<li class="md-oli">$1</li>');
+    src = src.replace(/^\s*[-*+]\s+(.*)$/gim, '<li class="md-uli">$1</li>');
+
+    src = src.replace(/(<li class="md-oli">[\s\S]*?<\/li>)/g, '<ol class="md-ol">$1</ol>');
+    src = src.replace(/<\/ol>\s*<ol class="md-ol">/g, '');
+
+    src = src.replace(/(<li class="md-uli">[\s\S]*?<\/li>)/g, '<ul class="md-ul">$1</ul>');
     src = src.replace(/<\/ul>\s*<ul class="md-ul">/g, '');
+
+    src = src.replace(/class="md-(?:oli|uli)"/g, 'class="md-li"');
 
     // Bold & Italic
     src = src.replace(/\*\*\*(.*?)\*\*\*/g, '<strong><em>$1</em></strong>');
@@ -83,7 +87,7 @@ const MarkdownRenderer = {
         continue;
       }
 
-      if (line.startsWith('<h') || line.startsWith('<hr') || line.startsWith('<ul') || 
+      if (line.startsWith('<h') || line.startsWith('<hr') || line.startsWith('<ul') || line.startsWith('<ol') || 
           line.startsWith('<blockquote') || line.startsWith('<div') || line.startsWith('__CODE_BLOCK_')) {
         if (inP) {
           processedLines.push('</p>');
@@ -110,11 +114,6 @@ const MarkdownRenderer = {
         return `
           <div class="code-window mermaid-window not-prose my-6">
             <div class="code-window-header">
-              <div class="window-dots">
-                <span class="dot dot-red"></span>
-                <span class="dot dot-yellow"></span>
-                <span class="dot dot-green"></span>
-              </div>
               <span class="code-lang-tag">VECTOR DIAGRAM (MERMAID)</span>
             </div>
             <div class="mermaid p-4 text-center overflow-x-auto">${this.escapeHtml(block.code.trim())}</div>
@@ -127,11 +126,6 @@ const MarkdownRenderer = {
       return `
         <div class="code-window">
           <div class="code-window-header">
-            <div class="window-dots">
-              <span class="dot dot-red"></span>
-              <span class="dot dot-yellow"></span>
-              <span class="dot dot-green"></span>
-            </div>
             <span class="code-lang-tag">${block.lang.toUpperCase()}</span>
             <button class="code-copy-btn" onclick="MarkdownRenderer.copyCode(this)" data-code="${this.escapeAttr(block.code.trim())}">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

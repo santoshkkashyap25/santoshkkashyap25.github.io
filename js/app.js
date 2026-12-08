@@ -382,8 +382,14 @@ class PortfolioApp {
 
     container.innerHTML = posts.map(post => `
       <article class="blog-card" onclick="window.app.openArticle('${post.slug}')">
-        <h3 class="blog-card-title">${post.title}</h3>
-        <p class="blog-card-summary">${post.summary}</p>
+        <div>
+          <div class="blog-card-header font-mono">
+            <span class="blog-category">${post.date || "2026"}</span>
+            <span class="blog-read-time">${post.readTime || ""}</span>
+          </div>
+          <h3 class="blog-card-title">${post.title}</h3>
+          <p class="blog-card-summary">${post.summary}</p>
+        </div>
         <div class="blog-card-footer">
           <div class="blog-card-tags">
             ${post.tags.map(t => `<span class="blog-tag font-mono">${t}</span>`).join("")}
@@ -507,6 +513,10 @@ class PortfolioApp {
         <span>⏱️ ${post.readTime || "5 min read"}</span>
         <span class="sep">•</span>
         <span id="article-views-counter">👁️ Loading views...</span>
+        <span class="sep">•</span>
+        <a href="https://santosh25.vercel.app/writing/${post.slug}" target="_blank" rel="noopener noreferrer" class="md-link">Portfolio Version ↗</a>
+        <span class="sep">•</span>
+        <a href="https://substack.com/@skknotes" target="_blank" rel="noopener noreferrer" class="md-link">Substack ↗</a>
       `;
     }
 
