@@ -104,7 +104,8 @@ class PortfolioApp {
 
   fetchGlobalStats(apiUrl) {
     try {
-      const url = apiUrl || "https://santosh25.vercel.app/api/views";
+      const baseUrl = apiUrl || "https://santosh25.vercel.app/api/views";
+      const url = `${baseUrl}?site=github`;
       fetch(url)
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
@@ -543,7 +544,7 @@ class PortfolioApp {
           .catch(() => {});
       } else {
         // Fetch current views without incrementing
-        fetch(`${apiUrl}?slug=${encodeURIComponent(articleSlug)}`)
+        fetch(`${apiUrl}?site=github&slug=${encodeURIComponent(articleSlug)}`)
           .then((res) => (res.ok ? res.json() : null))
           .then((stats) => {
             const counterEl = document.getElementById("article-views-counter");

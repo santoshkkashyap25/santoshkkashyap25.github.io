@@ -234,7 +234,7 @@ class TerminalController {
           this.container.scrollTop = this.container.scrollHeight;
         };
 
-        fetch("https://santosh25.vercel.app/api/views")
+        fetch("https://santosh25.vercel.app/api/views?site=github")
           .then(res => res.json())
           .then(data => {
             const visitors = (data && data.totalVisitors) ? `${data.totalVisitors.toLocaleString()} unique readers` : "Active";
