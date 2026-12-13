@@ -124,8 +124,8 @@ class CommandPalette {
       });
     });
 
-    // Add Blog Posts
-    SITE_CONFIG.blogPosts.forEach(post => {
+    // Add latest 3 Blog Posts
+    (SITE_CONFIG.blogPosts || []).slice(0, 3).forEach(post => {
       items.push({
         type: "Article",
         title: post.title,

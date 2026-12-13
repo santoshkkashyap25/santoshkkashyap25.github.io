@@ -342,7 +342,7 @@ class PortfolioRAG {
     }
 
     if (Array.isArray(cfg.blogPosts)) {
-      cfg.blogPosts.forEach(post => {
+      cfg.blogPosts.slice(0, 3).forEach(post => {
         chunks.push({
           id: `blog-${post.slug}`,
           source: "Article",
