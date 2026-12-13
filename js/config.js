@@ -57,19 +57,12 @@ const SITE_CONFIG = {
       period: "",
       type: "",
       highlights: [
-        "Architected a multi-stage async FastAPI reasoning-synthesis pipeline converting unstructured domain documents into sanitized modular context schemas, pairing two-tier LLM routing (~70% API cost reduction) with prompt-versioned SHA-256 hierarchical caching and NetworkX AST/semantic knowledge graphs.",
-        "Engineered an order-debiased LLM-as-a-Judge evaluation harness (Llama-3.3-70B) across synthetic test personas, achieving 98% blind identification, 100% inter-persona separability, 0.84 held-out stance alignment, and 1.0× MMLU / 1.10× IFEval capability retention.",
-        "Implemented layered privacy and adversarial safety defenses—deterministic PII redaction, 8-gram Membership Inference Attack audits, and immutable safety guardrails—achieving 0% synthetic canary leakage, low source-overlap memorization (≤12 words), 100% HarmBench adversarial refusal, and 97.5% consultative-register compliance.",
-        "Built a containerized multi-channel streaming agent runtime (WhatsApp, Telegram, Slack) with MCP tool integrations (Notion, Jira, Google Drive), LiteLLM provider fallback, modular context injection, and atomic SSE token metering on PostgreSQL.",
-        "Reduced dual-source RAG latency by 50% (500ms to 250ms) via concurrent async MongoDB Atlas HNSW and FAISS retrieval using OpenAI text-embedding-3-large (1024-d MRL), PyMuPDF/Tesseract OCR ingestion, and similarity-threshold gating to curb ungrounded LLM calls.",
-        "Designed a bounded (2-step) 4-action query-routing policy (rewriting, expansion, filtering, generation) using epsilon-greedy exploration (0.2) and softmax selection over student intent/confusion states with a DPO-inspired pairwise feedback loop.",
-        "Orchestrated Groq (Llama 4) and Google Gemini via LangChain/LiteLLM for multilingual (English, Hindi, Hinglish) confusion diagnosis and retry-validated structured quizzes, accelerated by per-worker L1 TTL (<1ms hits), shared L2 Redis caching across 4 Uvicorn workers, and 5-dimension automated response auditing.",
-        "Fine-tuned text-only MedGemma-4B via PEFT (LoRA/QLoRA), PyTorch, Hugging Face, TRL, and Unsloth for an internal domain-adaptation prototype, benchmarking adapted outputs against base behavior to evaluate alignment trade-offs.",
-        "Developed conversational RAG workflows for BestViewsReviews (BVR) using LangChain, Elasticsearch, and LLMs across 18.6M+ product reviews spanning 1,500+ categories.",
-        "Delivered multi-turn conversation memory, product recommendation workflows, and streaming responses for BVR to enable interactive real-time product discovery.",
-        "Automated PDF ingestion, OCR text extraction, and metadata-parsing pipelines for PartsGenie to structure multi-hundred-page automotive and technical manuals for retrieval.",
-        "Integrated Elasticsearch-backed retrieval with tool/function calling, structured prompting, and conversational context across PartsGenie to power grounded technical Q&A.",
-        "Constructed statistical NLP text-processing, feature-extraction, and classification pipelines using Python and scikit-learn."
+        "Architected async FastAPI LLM pipelines pairing two-tier model routing (~70% API cost reduction) with SHA-256 prompt-versioned caching and NetworkX semantic knowledge graphs.",
+        "Scaled hybrid and parallel RAG across MongoDB Atlas HNSW, FAISS, and Elasticsearch, cutting retrieval latency by 50% (500ms to 250ms) and powering search over 18.6M+ reviews and automated PDF/OCR ingestion pipelines.",
+        "Deployed containerized streaming AI agents using LangChain, LiteLLM fallback, MCP tool/function calling, PostgreSQL SSE token metering, and sub-1ms L1/L2 Redis caching.",
+        "Engineered LLM-as-a-Judge evaluation harnesses (98% blind identification, 1.0x MMLU / 1.10x IFEval retention), PII sanitization, MIA audits (0% canary leakage), and safety guardrails (100% HarmBench refusal).",
+        "Applied PEFT (LoRA/QLoRA) domain-adaptation tuning (PyTorch, Hugging Face, TRL, Unsloth) alongside adaptive query-routing policies using DPO-style pairwise feedback.",
+        "Delivered multi-turn conversational workflows, deterministic relevance-threshold gating, retry-validated structured outputs, and statistical NLP classification pipelines in Python and scikit-learn."
       ],
       stack: [
         "FastAPI", "LangChain", "LiteLLM", "MCP", "PEFT (LoRA/QLoRA)", "TRL & Unsloth",

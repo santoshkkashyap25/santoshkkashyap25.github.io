@@ -663,7 +663,7 @@ class PortfolioRAGUI {
     this.surprisePool = [
       "How did you cut RAG latency by 50%?",
       "What LLM evaluation & safety guardrails did you build?",
-      "Tell me about PEFT fine-tuning & MedGemma",
+      "Tell me about PEFT fine-tuning & DPO routing",
       "mtech",
       "SentiPulse ONNX",
       "IEEE SafeCode research",
@@ -765,7 +765,7 @@ class PortfolioRAGUI {
     const starters = [
       "How did you cut RAG latency by 50%?",
       "What LLM evaluation & safety guardrails did you build?",
-      "Tell me about PEFT fine-tuning & MedGemma",
+      "Tell me about PEFT fine-tuning & DPO routing",
       "What is FactGuard AI and its benchmark results?"
     ];
 
